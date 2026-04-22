@@ -986,11 +986,10 @@ bool IthoCC1101::checkID(const uint8_t *id)
 	return true;
 }
 
-String IthoCC1101::getLastIDstr(bool ashex) {
+String IthoCC1101::getLastIDstr() {
 	String str;
 	for (uint8_t i=0; i<8;i++) {
-		if (ashex) str += String(inIthoPacket.deviceId2[i], HEX);
-		else str += String(inIthoPacket.deviceId2[i]);
+		str += String(inIthoPacket.deviceId2[i], HEX);
 		if (i<7) str += ":";
 	}
 	return str;
